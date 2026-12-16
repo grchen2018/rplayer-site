@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隐私政策 - RPlayer</title>
+<meta name="description" content="RPlayer - local music player for Android">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+<p class="brand">RPlayer</p>
+<nav><a href="index.html">Home</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="https://github.com/grchen2018/rplayer-screenshots">Screenshots</a></nav>
+</div></header>
+<main><div class="card">
+<p class="langs">语言 / Language：<a href="privacy.html">简体中文</a><a href="privacy-en.html">English</a></p><p>最后更新与生效日期：2026年12月17日</p>
+<h1>RPlayer 隐私政策</h1>
+<p>本隐私政策适用于 RPlayer 安卓应用（包名 <code>com.r.rplayer</code>，以下简称“本应用”），说明我们如何访问、使用、保存和保护您的信息。我们重视您的隐私：RPlayer 是一款本地音乐播放器，您的音乐库、歌单、播放记录与设置默认只保存在您的设备上，我们不会上传您的本地音乐、歌词、封面或字体文件。</p>
+<p>如对本政策有任何疑问、意见或权利请求，请通过邮箱 <strong>grcham@foxmail.com</strong> 联系我们。</p>
+<h2>一、我们访问和使用的信息</h2>
+<h3>1. 本地音频与文件（仅设备内处理）</h3>
+<ul>
+<li>为展示和播放您设备中的本地音乐，本应用会在您授权后通过系统 MediaStore 读取音频文件信息（歌曲名、艺术家、专辑、时长、文件路径/URI、内嵌标签与封面），在 Android 12 及以下使用存储读取权限，Android 13 及以上仅申请音频读取权限（<code>READ_MEDIA_AUDIO</code>）。</li>
+<li>当您使用歌词/封面匹配、字体选择、数据导入导出、标签编辑等功能时，本应用通过系统文件选择器（SAF）访问您<strong>明确选择</strong>的目录或文件，并且只保留系统授予的访问权限。</li>
+<li>标签编辑（修改歌曲元数据、内嵌歌词或封面）会请求系统确认后写回原音频文件；期间可能在本应用缓存目录创建临时副本，完成后自动清理。</li>
+<li>上述文件内容均不会上传至我们的服务器；本应用没有用于接收您音乐文件的服务器。</li>
+</ul>
+<h3>2. 应用设置与本地数据</h3>
+<ul>
+<li>播放队列、歌单、收藏、最近播放、扫描结果、主题与各项设置保存在设备本地的数据库与偏好设置中。</li>
+<li>卸载应用或在系统设置中清除应用数据即可删除这些本地数据。</li>
+</ul>
+<h3>3. 可选在线功能（默认关闭）</h3>
+<p>Google Play 版本中，第三方在线歌词/封面下载与在线搜索<strong>默认关闭</strong>，仅在您进入设置手动开启对应开关后才会生效。开启后，本应用会使用歌曲名、艺术家、专辑名等关键词向第三方公开接口发起请求，以获取歌词、封面或歌曲信息，涉及的服务包括：</p>
+<ul>
+<li>网易云音乐（music.163.com）</li>
+<li>酷狗音乐（lyrics.kugou.com）</li>
+<li>QQ 音乐（c.y.qq.com）</li>
+<li>Last.fm（last.fm）</li>
+</ul>
+<p>这些请求会像普通网络访问一样向对方传输您的 IP 地址及网络请求所必需的设备/网络信息；第三方服务对其处理的信息适用其各自的隐私政策。我们不会在服务器端保存您的搜索关键词，相关歌词/封面内容版权归原权利人所有。您可以随时在设置中关闭这些开关，关闭后本应用不会再发起上述第三方请求。</p>
+<h3>4. 崩溃日志与本地日志</h3>
+<ul>
+<li>Google Play 版本<strong>不集成</strong>第三方崩溃统计 SDK，不会自动上传崩溃日志或设备标识。</li>
+<li>本应用可能在应用私有目录保存本地日志/崩溃堆栈，仅用于您在主动反馈问题时选择发送；未经您操作不会离开设备。</li>
+</ul>
+<h3>5. 广告（Google AdMob 与 UMP）</h3>
+<ul>
+<li>本应用使用 Google AdMob 展示广告，并使用 Google 用户消息平台（UMP）管理广告同意。</li>
+<li>AdMob 可能收集设备标识符（如广告 ID）、IP 地址、粗略位置信息、设备与系统信息、广告展示与点击等应用交互数据，用于广告投放、频次控制、反欺诈与效果统计。相关处理遵循 Google 的隐私政策（<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a> ）与 AdMob 数据处理条款。</li>
+<li>您可以通过系统设置重置或删除广告 ID、在 Google 设置中管理个性化广告，或在应用内购买 Pro 后完全移除广告。购买 Pro 的用户不会加载广告 SDK。</li>
+</ul>
+<h3>6. 应用内购买</h3>
+<ul>
+<li>本应用通过 Google Play 结算服务（Google Play Billing）提供一次性购买 Pro 与自愿打赏（消耗型商品）。</li>
+<li>支付由 Google 处理，我们<strong>不会获取或保存</strong>您的银行卡号、支付账号等支付信息；仅接收商品 ID、购买令牌和购买状态，用于解锁 Pro 权益、核验与恢复购买。Google 对支付信息的处理适用 Google Play 服务条款与隐私政策。</li>
+</ul>
+<h2>二、权限说明</h2>
+<p>本应用仅在实际功能需要时申请权限，不在首次启动时一次性申请全部权限：</p>
+<table>
+<tr><th>权限</th><th>用途</th><th>是否必须</th></tr>
+<tr><td><code>READ_MEDIA_AUDIO</code> / <code>READ_EXTERNAL_STORAGE</code>（旧系统）</td><td>扫描并列出本地音频</td><td>播放本地音乐需要</td></tr>
+<tr><td><code>POST_NOTIFICATIONS</code></td><td>显示播放控制通知（Android 13+）</td><td>可选，拒绝不影响播放</td></tr>
+<tr><td><code>BLUETOOTH_CONNECT</code></td><td>识别已连接蓝牙耳机/音箱，实现耳机控制与蓝牙歌词</td><td>可选</td></tr>
+<tr><td><code>RECORD_AUDIO</code></td><td>仅均衡器/可视化等音效功能使用</td><td>可选</td></tr>
+<tr><td><code>SYSTEM_ALERT_WINDOW</code></td><td>仅桌面悬浮歌词功能使用</td><td>可选，需您主动开启</td></tr>
+<tr><td><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td><td>后台播放与前台播放服务</td><td>播放时使用</td></tr>
+<tr><td><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> / <code>ACCESS_WIFI_STATE</code></td><td>可选在线功能、广告、内购与崩溃同意管理</td><td>联网功能使用</td></tr>
+<tr><td><code>MODIFY_AUDIO_SETTINGS</code></td><td>音效与音频输出设置</td><td>音效功能使用</td></tr>
+</table>
+<p>Google Play 版本不申请“所有文件访问”（<code>MANAGE_EXTERNAL_STORAGE</code>）、已安装应用列表（<code>QUERY_ALL_PACKAGES</code>）、安装应用（<code>REQUEST_INSTALL_PACKAGES</code>）、读取日志或读取手机状态等权限。</p>
+<h2>三、第三方服务清单</h2>
+<table>
+<tr><th>服务</th><th>提供方</th><th>用途</th><th>隐私政策</th></tr>
+<tr><td>Google Play 服务 / Play Billing</td><td>Google LLC</td><td>应用内购买与支付</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google AdMob / UMP</td><td>Google LLC</td><td>广告展示与同意管理</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>网易云音乐、酷狗音乐、QQ 音乐、Last.fm</td><td>各服务提供方</td><td>仅在您手动开启在线功能后查询歌词/封面</td><td>分别适用各服务方政策</td></tr>
+</table>
+<p><strong>渠道差异</strong>：官网直装版（非 Google Play 分发）保留应用内自更新与腾讯 Bugly 崩溃上报，二者同样在您同意本隐私政策后才初始化；Google Play 版不包含上述组件。</p>
+<h2>四、信息的共享、转让与公开披露</h2>
+<ul>
+<li>我们不会出售您的个人信息。</li>
+<li>仅在实现上述功能所必需时与 Google 或您选择开启的第三方服务共享必要信息。</li>
+<li>当您主动发送反馈邮件时，邮件内容与发件地址会由您使用的邮件服务商传输给我们，我们仅用于回复与排查问题。</li>
+<li>我们不会向第三方转让您的个人信息，除非发生合并、分立或法律法规要求，并会继续受本政策约束或重新征得同意。</li>
+<li>应法律法规、司法或行政机关的合法要求，我们可能在必要范围内提供信息。</li>
+</ul>
+<h2>五、信息存储、保留与删除</h2>
+<ul>
+<li>本地数据保存在您的设备上，保留至您卸载应用、清除应用数据或在功能内删除。</li>
+<li>本地日志保留时间有限，应用会按自身策略清理；您可在设置中清理缓存与日志。</li>
+<li>反馈邮件仅在处理您的问题所需期间保留。</li>
+<li>Pro 购买记录由 Google 保管；您可随时发邮件至 grcham@foxmail.com 请求删除我们可处理的您的相关信息，我们将在法律法规允许的期限内处理。</li>
+</ul>
+<h2>六、您的权利</h2>
+<ul>
+<li>在系统设置中随时撤回或管理存储、通知、麦克风、悬浮窗、蓝牙等权限。</li>
+<li>在应用设置中关闭联网下载封面/歌词等在线功能，或在系统设置中停用个性化广告/重置广告 ID。</li>
+<li>清除本地数据、卸载应用，或通过邮箱联系我们行使查阅、更正、删除您的个人信息及撤回同意的权利。</li>
+<li>您也可以向所在司法辖区的数据保护机构投诉。</li>
+</ul>
+<h2>七、儿童隐私</h2>
+<p>本应用不面向 13 岁以下儿童，我们不会有意收集儿童的个人信息。若监护人发现儿童向我们提供了信息，请联系我们删除。</p>
+<h2>八、信息安全</h2>
+<p>我们采取合理的技术与管理措施保护您的信息；但请理解，任何互联网传输或电子存储方式都无法保证百分之百安全。请妥善保管您的设备与系统账户。</p>
+<h2>九、国际传输</h2>
+<p>Google 及第三方在线服务可能在不同国家/地区处理信息，具体以各服务方隐私政策为准。</p>
+<h2>十、政策更新</h2>
+<p>我们可能适时更新本政策，更新后会在本页面及应用内公示，重大变更会以显著方式提示。继续使用本应用即表示您同意更新后的政策。</p>
+<h2>十一、联系我们</h2>
+<p>邮箱：grcham@foxmail.com</p>
+<p>专题页面：<a href="https://grchen2018.github.io/rplayer-site/privacy.html">https://grchen2018.github.io/rplayer-site/privacy.html</a></p>
+</div></main>
+<footer>RPlayer · Android local music player · Package <code>com.r.rplayer</code> · Contact <a href="mailto:grcham@foxmail.com">grcham@foxmail.com</a></footer>
+</body>
+</html>
