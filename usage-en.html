@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usage Guide - RPlayer</title>
+<meta name="description" content="RPlayer - local music player for Android - Usage Guide">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+<p class="brand">RPlayer</p>
+<nav><a href="index.html">Home</a><a href="usage.html">使用说明</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/grchen2018/rplayer-screenshots">Screenshots</a></nav>
+</div></header>
+<main><div class="card">
+<p class="langs">语言 / Language：<a href="usage.html">简体中文</a><a href="usage-en.html">English</a></p>
+<h1>RPlayer Usage Guide</h1>
+<p class="muted">A local-first offline music player: loading order, lyrics and covers, desktop lyrics, status bar lyrics, lock screen music and FAQ.</p>
+<p><strong>Contents:</strong>
+<a href="#order">1. Lyrics &amp; cover loading order</a> ·
+<a href="#folder">2. Reading lyrics &amp; covers from the song folder</a> ·
+<a href="#desktop">3. Desktop lyrics</a> ·
+<a href="#statusbar">4. Status bar lyrics</a> ·
+<a href="#lock">5. Lock screen music</a> ·
+<a href="#menu">6. Player menu: Delete cover / Delete lyrics / Reload</a> ·
+<a href="#faq">7. FAQ</a>
+</p>
+
+<h2 id="order">1. Lyrics &amp; cover loading order</h2>
+<p>The order is <strong>local first, online last</strong>: if a source exists it is used directly, and <strong>the next source is only tried when the previous one does not exist</strong>; an online download is attempted only at the very end. Online results are <strong>saved into the app directory</strong> (private app storage, not the song folder), so the next time you open the song it is read locally without going online again.</p>
+<h3>Cover (player / song)</h3>
+<ol>
+<li><strong>Cover already saved in the app</strong>: previously saved results (embedded art, same-folder cover, online-downloaded cover or a cover you picked manually are all stored here).</li>
+<li><strong>Cover image in the song's folder</strong> (naming rules in section 2; on the Play version you must grant access to the song folder first).</li>
+<li><strong>Embedded cover in the audio file</strong> (album art in ID3/Vorbis and other audio tags).</li>
+<li>If none of the above exists and “Download cover online” is enabled in Settings: <strong>online cover search</strong> (third-party public APIs).</li>
+</ol>
+<p>Album grids follow the same order: chosen album cover → first song's saved cover → same-folder cover → first song's embedded cover → online cover (when enabled).</p>
+<h3>Lyrics</h3>
+<ol>
+<li><strong>Lyrics already saved in the app</strong> (previously extracted, read from the same folder, downloaded online or picked manually).</li>
+<li><strong>.lrc file in the song's folder</strong> (naming rules in section 2; on the Play version you must grant access to the song folder first).</li>
+<li><strong>Embedded lyrics in the audio file</strong> (the lyrics field in the audio tags).</li>
+<li>If none of the above exists and “Download lyrics online” is enabled in Settings: <strong>try online lyric sources in order</strong> (third-party public APIs; the first one is tried first and the next only if it fails).</li>
+</ol>
+<p>RPlayer does not download music; it only plays audio files already on your device.</p>
+
+<h2 id="folder">2. Reading lyrics &amp; covers from the song folder</h2>
+<p>Put the lyric or cover image in <strong>the folder that contains the song</strong>, with a file name that matches the song. It will then be picked up automatically.</p>
+<h3>File naming rules</h3>
+<ul>
+<li><strong>Lyrics</strong> (<code>.lrc</code>): <code>full song file name.lrc</code> (e.g. <code>sunny.mp3.lrc</code>) or <code>song name without extension.lrc</code> (e.g. <code>sunny.lrc</code>).</li>
+<li><strong>Cover image</strong> (<code>.jpg</code> or <code>.png</code>): same name as the song (<code>sunny.jpg</code>, <code>sunny.png</code>, or the extended form <code>sunny.mp3.jpg</code>); common generic cover names are also recognised: <code>Cover.jpg / Cover.png / Folder.jpg / Folder.png / Album.jpg / Album.png</code> (case-insensitive).</li>
+<li>Only <code>.lrc</code>, <code>.jpg</code> and <code>.png</code> are recognised. If several candidates exist for the same song in the same folder, the first one in the order above is used.</li>
+</ul>
+<h3>Granting access</h3>
+<ul>
+<li><strong>Play version</strong>: open “Settings → Library &amp; scanning → Lyrics/cover folder access” and pick the folder that contains your songs with the system folder picker. The Google Play build has no full storage access, so without this permission same-folder <code>.lrc</code> and cover images cannot be read; only embedded content and content already saved in the app are used. One grant covers both same-folder lyrics and covers; when granted, the entry shows the folder name.</li>
+<li><strong>Direct build</strong>: open “Settings → Library &amp; scanning → Lyrics folder / Album cover folder” and choose the song folder; by default the song's own folder is read.</li>
+<li>After granting access or dropping new files in, choose “Reload” in the player menu to re-read immediately — no need to restart the app.</li>
+</ul>
+
+<h2 id="desktop">3. Desktop lyrics: how to enable and when they show</h2>
+<ul>
+<li><strong>Enable</strong>: “Settings → Lyrics → Desktop lyrics” switch, or the lyric button on the player / in the notification. The first time, grant the “Display over other apps” (floating window) permission. Desktop lyrics are a Pro feature.</li>
+<li><strong>Visibility</strong>: shown only when <strong>the app is in the background and playing</strong>. It hides automatically while the app is in the foreground (including the player or lock screen) or when playback is paused, and appears again when playback resumes in the background.</li>
+<li><strong>Lock</strong>: you can drag the window anywhere; tap the lock button on the window to fix it so it cannot be moved, then tap again (or toggle from the notification / lyric button) to unlock. Turning the switch off hides it.</li>
+<li><strong>Style</strong>: font size, colour, alignment, switch animation, background and stroke can be tuned on the Desktop lyrics settings page.</li>
+</ul>
+
+<h2 id="statusbar">4. Status bar lyrics: how to enable and when they show</h2>
+<ul>
+<li><strong>Enable</strong>: “Settings → Lyrics → Status bar lyrics” switch (Pro feature).</li>
+<li><strong>Two display modes</strong>:
+  <ul>
+  <li><strong>Notification mode (default)</strong>: lyrics are shown as a system notification.</li>
+  <li><strong>Floating window mode</strong>: tick “Floating window mode” on the settings page and place the lyric window at the status bar position; needs the floating window permission.</li>
+  </ul>
+</li>
+<li><strong>Visibility</strong>: shown only while <strong>playing and not on the player or lock screen page</strong>; entering the player or lock screen hides it immediately and leaving restores it; hidden while paused and when the screen is off.</li>
+<li><strong>Note</strong>: status bar lyrics only work on some devices and ROMs; system restrictions on some models mean no effect.</li>
+</ul>
+
+<h2 id="lock">5. Lock screen music: trigger and display</h2>
+<ul>
+<li><strong>Where</strong>: “Settings → Behaviour &amp; system → Lock screen music” (on by default) and “Show lock screen music only while playing” (on by default).</li>
+<li><strong>Trigger</strong>: the lock screen music screen is launched automatically <strong>when the screen turns off</strong>, provided “Lock screen music” is on and either “only while playing” is off or something is currently playing. If “only while playing” is on and playback is paused, it will not launch.</li>
+<li><strong>Display</strong>: full-screen UI whose background colour is derived from the current cover (following the player's current background style, e.g. album colours, kaleidoscope, vinyl fire) with playback controls; <strong>swipe up</strong> or unlock to exit.</li>
+<li>If you don't want it on screen-off, turn off “Lock screen music”.</li>
+</ul>
+
+<h2 id="menu">6. Player menu: Delete cover / Delete lyrics / Reload</h2>
+<ul>
+<li><strong>Delete cover</strong>: removes only the cover saved inside the app for this song (the copy previously read or downloaded into app storage). The original cover image in the song's folder is <b>not</b> deleted, and the audio file's embedded cover is <b>not</b> modified. After deleting, the default cover is shown. To use the same-folder or embedded cover again, choose “Reload” in the menu.</li>
+<li><strong>Delete lyrics</strong>: likewise removes only the lyrics saved inside the app. The <code>.lrc</code> file next to the song and the embedded lyrics in the audio file are <b>not</b> deleted; the song then shows no lyrics.</li>
+<li><strong>Reload</strong>: forces a full re-read for the current song's cover and lyrics — following the order in section 1 (app-saved, same-folder, embedded, and finally online if the matching switch is on). The result replaces what is shown and is saved. Useful right after putting new lyrics/cover files into the folder or after changing a cover.</li>
+<li>Related entries: <strong>Select cover / Select lyrics</strong> lets you pick an image or a <code>.lrc</code> file from the device and applies it immediately; <strong>Embedded cover / Embedded lyrics</strong> re-extracts from the audio file tags.</li>
+</ul>
+
+<h2 id="faq">7. FAQ</h2>
+<h3>Why is the default cover shown for an album/song?</h3>
+<ul>
+<li>There is simply no usable cover: no embedded art, no correctly named image in the same folder, and no saved cover.</li>
+<li>On the Play version the song folder has not been granted, so same-folder covers can't be read (section 2); on the direct build check the folder setting.</li>
+<li>The file name doesn't match the rules, or the format isn't <code>.jpg / .png</code>.</li>
+<li>Try “Reload” in the player menu, or enable “Download cover online” in Settings and retry.</li>
+</ul>
+<h3>Why are no lyrics shown?</h3>
+<ul>
+<li>The same-folder <code>.lrc</code> isn't named per the rules, or on the Play version the song folder hasn't been granted; the audio file has no embedded lyrics either.</li>
+<li>Online lyrics are off by default: enable “Download lyrics online” in “Settings → Library &amp; scanning” and reload.</li>
+<li>Online matching searches by song title and artist, so obscure tracks may not be found; use “Select lyrics” in the player menu to pick a <code>.lrc</code> file manually.</li>
+</ul>
+<h3>Are online lyrics and covers off by default? Where do I enable them?</h3>
+<ul>
+<li>Yes. For privacy and data usage, the Google Play build doesn't fetch lyrics or covers online by default; turn on “Download cover online” / “Download lyrics online” in “Settings → Library &amp; scanning” to use third-party public APIs. The content belongs to its original authors.</li>
+<li>Downloaded content is saved in the app and keeps working even after the switch is turned off.</li>
+</ul>
+<h3>Desktop lyrics suddenly disappeared?</h3>
+<ul>
+<li>They only show while playing in the background: returning to the app, opening the player or lock screen, or pausing hides them — this is expected.</li>
+<li>If the floating window permission was denied when you enabled it, it won't show — grant “Display over other apps” in system settings. Desktop lyrics also require Pro.</li>
+</ul>
+<h3>Status bar lyrics not showing?</h3>
+<ul>
+<li>They only show while playing and not on the player or lock screen; pausing, entering the player or lock screen, or turning the screen off all hide them — that's normal.</li>
+<li>If the position is wrong or it can't be seen, switch on “Floating window mode” in “Settings → Lyrics → Status bar lyrics” and adjust position/width/size; the feature works only on some devices.</li>
+</ul>
+<h3>No lock screen music when the screen turns off?</h3>
+<ul>
+<li>Check that “Lock screen music” is on in “Settings → Behaviour &amp; system”; if “Show lock screen music only while playing” is also on, it appears only when the screen turns off during playback.</li>
+</ul>
+<h3>Why can't I use lyric translation, word-by-word lyrics, fonts and other advanced settings?</h3>
+<ul>
+<li>Lyric font, alignment, translation etc. are advanced lyric settings that require a one-time Pro unlock; basic lyrics are free.</li>
+</ul>
+<h3>What does Pro include?</h3>
+<ul>
+<li>Custom theme colour, custom backgrounds / shader backgrounds, desktop lyrics, status bar lyrics, advanced lyric settings, advanced equalizer effects, all widget styles, DLNA casting, ad removal, and future Pro features.</li>
+</ul>
+<h3>Difference between the Play version and the direct build?</h3>
+<ul>
+<li>The Play version follows Google Play storage rules and has no full storage access, so reading same-folder <code>.lrc</code> and covers requires picking your folder in “Lyrics/cover folder access”; offline features are otherwise the same.</li>
+</ul>
+<p class="muted">Still have questions? Contact us through “Settings → About &amp; data → Feedback” or by email at <a href="mailto:grcham@foxmail.com">grcham@foxmail.com</a>.</p>
+</div></main>
+<footer>RPlayer · Android local music player · Package <code>com.rx.rplayer</code> · Contact <a href="mailto:grcham@foxmail.com">grcham@foxmail.com</a></footer>
+</body>
+</html>

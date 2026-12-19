@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使用说明 - RPlayer</title>
+<meta name="description" content="RPlayer - local music player for Android - 使用说明 / Usage Guide">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="inner">
+<p class="brand">RPlayer</p>
+<nav><a href="index.html">Home</a><a href="usage.html">使用说明</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="https://github.com/grchen2018/rplayer-screenshots">Screenshots</a></nav>
+</div></header>
+<main><div class="card">
+<p class="langs">语言 / Language：<a href="usage.html">简体中文</a><a href="usage-en.html">English</a></p>
+<h1>RPlayer 使用说明</h1>
+<p class="muted">本地优先的离线音乐播放器：读取顺序、歌词与封面、桌面歌词、状态栏歌词、锁屏音乐与常见问题。</p>
+<p><strong>目录：</strong>
+<a href="#order">1. 歌词和封面的读取顺序</a> ·
+<a href="#folder">2. 歌曲目录下的歌词和封面怎么读取</a> ·
+<a href="#desktop">3. 桌面歌词</a> ·
+<a href="#statusbar">4. 状态栏歌词</a> ·
+<a href="#lock">5. 锁屏音乐</a> ·
+<a href="#menu">6. 播放页菜单：删除封面 / 删除歌词 / 重新加载</a> ·
+<a href="#faq">7. 常见问题</a>
+</p>
+
+<h2 id="order">1. 歌词和封面的读取顺序</h2>
+<p>顺序是<strong>先本地、后联网</strong>：前一个来源存在就直接用，<strong>只有前一个不存在时才尝试下一个</strong>，最后才会尝试在线下载。在线下载到的歌词或封面会<strong>保存到应用目录</strong>（应用私有空间，不是歌曲所在文件夹），下次打开同一首歌直接读取，不再联网。</p>
+<h3>封面（播放页 / 歌曲）</h3>
+<ol>
+<li><strong>应用内已保存的封面</strong>：之前自动保存的结果（内嵌封面、同目录封面、在线下载封面或手动选择的封面都会存到这里）。</li>
+<li><strong>歌曲同目录的封面图片</strong>（命名规则见第 2 节；Play 版需先授权歌曲所在文件夹）。</li>
+<li><strong>音频文件内嵌封面</strong>（ID3/Vorbis 等音频标签里的专辑图）。</li>
+<li>以上都没有，且设置中已开启「联网下载封面」：<strong>在线搜索封面</strong>（使用第三方公开接口）。</li>
+</ol>
+<p>专辑格子的封面顺序与此一致：已选专辑封面 → 首曲已保存封面 → 同目录封面 → 首曲内嵌封面 → 在线封面（开启时）。</p>
+<h3>歌词</h3>
+<ol>
+<li><strong>应用内已保存的歌词</strong>（包括之前内嵌提取、同目录读取、在线下载以及手动选择的歌词）。</li>
+<li><strong>歌曲同目录的 .lrc 文件</strong>（命名规则见第 2 节；Play 版需先授权歌曲所在文件夹）。</li>
+<li><strong>音频文件内嵌歌词</strong>（音频标签里的歌词字段）。</li>
+<li>以上都没有，且设置中已开启「联网下载歌词」：<strong>依次尝试在线歌词源</strong>（使用第三方公开接口，先试第一个，失败再试下一个）。</li>
+</ol>
+<p>应用没有在线下载音乐的功能，只播放你设备上已有的音频文件。</p>
+
+<h2 id="folder">2. 怎么设置读取歌曲目录下的歌词和封面</h2>
+<p>把歌词或封面图片放在<strong>歌曲所在文件夹</strong>里，文件名与歌曲对应即可被自动识别。</p>
+<h3>文件命名规则</h3>
+<ul>
+<li><strong>歌词文件</strong>（扩展名 <code>.lrc</code>）：<code>歌曲完整文件名.lrc</code>（如 <code>晴天.mp3.lrc</code>）或 <code>歌曲名去掉扩展名.lrc</code>（如 <code>晴天.lrc</code>）。</li>
+<li><strong>封面图片</strong>（扩展名 <code>.jpg</code> 或 <code>.png</code>）：与歌曲同名（<code>晴天.jpg</code>、<code>晴天.png</code>，或带扩展名形式 <code>晴天.mp3.jpg</code>）；另外也识别常见的通用封面文件名：<code>Cover.jpg / Cover.png / Folder.jpg / Folder.png / Album.jpg / Album.png</code>（不区分大小写）。</li>
+<li>只识别 <code>.lrc</code> 与 <code>.jpg</code>、<code>.png</code>；如果同一首歌在同一目录里同时存在多个候选，会按上面的先后顺序取第一个。</li>
+</ul>
+<h3>授权方式</h3>
+<ul>
+<li><strong>Play 版</strong>：进入「设置 → 库与扫描 → 歌词/封面文件夹授权」，用系统的文件夹选择器选中歌曲所在的文件夹。因为 Google Play 版本没有全盘存储权限，未授权时无法读取歌曲同目录的 <code>.lrc</code> 与封面图片，只会读取内嵌内容和应用内已保存的内容。一次授权同时覆盖同目录歌词与封面，授权成功后该位置会显示“已授权：文件夹名”。</li>
+<li><strong>直装版</strong>：进入「设置 → 库与扫描 → 歌词文件夹 / 专辑封面文件夹」，选择歌曲所在文件夹；不设置时默认读取歌曲所在目录。</li>
+<li>授权或放入新的歌词/封面后，可在播放页菜单中选「重新加载」立即重新读取，无需重启应用。</li>
+</ul>
+
+<h2 id="desktop">3. 桌面歌词：打开方式与触发显示</h2>
+<ul>
+<li><strong>打开方式</strong>：进入「设置 → 歌词 → 桌面歌词」打开开关，或通过播放页 / 通知栏的歌词按钮开启；首次开启需要授予“显示在其他应用上层”（悬浮窗）权限。桌面歌词属于 Pro 功能。</li>
+<li><strong>显示条件</strong>：只有<strong>应用在后台且正在播放</strong>时才显示。应用在前台（包括停留在播放页或锁屏页）、暂停播放时都会自动隐藏；恢复播放并回到后台后自动出现。</li>
+<li><strong>锁定</strong>：可拖动窗口到任意位置；点击悬浮窗上的锁定按钮后窗口固定不可拖动，再次点击或从通知栏/歌词按钮切换即可解锁。关闭桌面歌词开关后即消失。</li>
+<li><strong>样式</strong>：桌面歌词设置页可调整字号、颜色、对齐方式、切换动画、背景与描边等。</li>
+</ul>
+
+<h2 id="statusbar">4. 状态栏歌词：打开方式与触发显示</h2>
+<ul>
+<li><strong>打开方式</strong>：进入「设置 → 歌词 → 状态栏歌词」打开开关（Pro 功能）。</li>
+<li><strong>两种显示形态</strong>：
+  <ul>
+  <li><strong>通知栏歌词模式（默认）</strong>：歌词以系统通知的形式显示。</li>
+  <li><strong>悬浮窗模式</strong>：在设置中勾选「悬浮窗模式」，并把歌词窗放到状态栏位置；需要授予悬浮窗权限。</li>
+  </ul>
+</li>
+<li><strong>显示条件</strong>：<strong>正在播放、且当前不在播放页或锁屏页</strong>时显示；进入播放页或锁屏页立刻收起，退出后恢复；暂停时不显示。熄屏后不显示。</li>
+<li><strong>说明</strong>：状态栏歌词只能在部分设备与系统上生效，部分机型系统限制导致无效果。</li>
+</ul>
+
+<h2 id="lock">5. 锁屏音乐：触发与显示</h2>
+<ul>
+<li><strong>设置位置</strong>：「设置 → 行为与系统 → 锁屏音乐」（默认开启），以及「仅在播放时显示锁屏音乐」（默认开启）。</li>
+<li><strong>触发</strong>：<strong>熄屏时</strong>自动拉起锁屏音乐界面。条件：已开启「锁屏音乐」，且未开启“仅在播放时显示”或当前正在播放；未在播放且开启了“仅在播放时显示”时不会拉起。</li>
+<li><strong>显示</strong>：锁屏音乐是全屏界面，背景按当前歌曲封面自动取色（跟随播放页当前背景样式，如专辑色彩、万花筒、黑胶篝火等），提供播放控制；<strong>向上滑动</strong>或解锁后退出。</li>
+<li>若不想熄屏出现该界面，关闭「锁屏音乐」即可。</li>
+</ul>
+
+<h2 id="menu">6. 播放页菜单：删除封面 / 删除歌词 / 重新加载</h2>
+<ul>
+<li><strong>删除封面</strong>：只删除应用内为这首歌保存的封面（也就是之前读取或下载后存在应用里的那份），歌曲所在文件夹里的原始封面图片<b>不会</b>被删除，音频文件里的内嵌封面<b>也不会</b>被修改；删除后播放页显示默认封面。想重新使用同目录封面或内嵌封面，可在菜单中选「重新加载」。</li>
+<li><strong>删除歌词</strong>：同样只删除应用内为这首歌保存的歌词，歌曲同目录的 <code>.lrc</code> 文件和音频内嵌歌词<b>不会</b>被删除；删除后该歌曲不再显示歌词。</li>
+<li><strong>重新加载</strong>：对当前歌曲的封面和歌词强制重新走一遍完整读取流程——按上面第 1 节的顺序重新查找与应用内保存、同目录、内嵌，最后在开启对应开关时尝试在线下载；结果会覆盖当前显示并保存。适合刚放入同目录的歌词/封面或更换了封面后让显示立即更新。</li>
+<li>相关菜单项：<strong>选择封面 / 选择歌词</strong>手动从设备选择一张图片或一个 <code>.lrc</code> 文件并保存到应用内立即生效；<strong>内嵌封面 / 内嵌歌词</strong>强制从音频文件标签重新提取。</li>
+</ul>
+
+<h2 id="faq">7. 常见问题</h2>
+<h3>为什么专辑/歌曲显示的是默认封面？</h3>
+<ul>
+<li>就是没有可用封面：歌曲没有内嵌封面、同目录没有符合命名规则的图片，且没有保存过封面。</li>
+<li>Play 版没有授权歌曲所在文件夹，读取不到同目录封面（见第 2 节）；直装版检查文件夹设置是否正确。</li>
+<li>封面文件名不符合规则或格式不是 <code>.jpg / .png</code>。</li>
+<li>可以在播放页菜单点「重新加载」，或在设置中开启「联网下载封面」后重试。</li>
+</ul>
+<h3>为什么没有显示歌词？</h3>
+<ul>
+<li>同目录 <code>.lrc</code> 未按规则命名，或 Play 版未授权歌曲所在文件夹；音频文件也没有内嵌歌词。</li>
+<li>在线歌词默认关闭：到「设置 → 库与扫描 → 联网下载歌词」开启后重新加载。</li>
+<li>歌词匹配使用歌名、歌手等关键词搜索，冷门歌曲可能找不到；可在播放页菜单选「选择歌词」手动指定一个 <code>.lrc</code> 文件。</li>
+</ul>
+<h3>在线歌词和封面默认是关闭的吗？在哪里开启？</h3>
+<ul>
+<li>是的。Google Play 版出于隐私与流量考虑，默认不联网获取歌词和封面；在「设置 → 库与扫描」中开启「联网下载封面」「联网下载歌词」后才会请求第三方公开接口，相关版权归原作者所有。</li>
+<li>下载成功的内容会保存到应用内，之后即使关闭联网开关仍可继续显示。</li>
+</ul>
+<h3>桌面歌词突然不见了？</h3>
+<ul>
+<li>桌面歌词只在后台播放时显示：回到应用界面、进入播放页、进入锁屏页或暂停播放时会自动隐藏，这是预期行为。</li>
+<li>刚开启时如果系统拒绝悬浮窗权限也不会显示，请到系统设置中授予本应用“显示在其他应用上层”权限；另外桌面歌词需要 Pro 解锁。</li>
+</ul>
+<h3>状态栏歌词怎么不显示？</h3>
+<ul>
+<li>它只在播放中且不在播放页/锁屏页时显示；暂停、进入播放页或锁屏页、熄屏时都会隐藏，属正常。</li>
+<li>如果显示在状态栏位置不对或看不到，可在「设置 → 歌词 → 状态栏歌词」里切换「悬浮窗模式」并调整位置/宽度/字号；该功能仅在部分设备系统上有效。</li>
+</ul>
+<h3>锁屏时没有出现锁屏音乐？</h3>
+<ul>
+<li>检查「设置 → 行为与系统」中「锁屏音乐」是否开启；若同时开启了「仅在播放时显示锁屏音乐」，则需要在播放状态下熄屏才会出现。</li>
+</ul>
+<h3>歌词翻译、逐字歌词、字体等高级设置为什么无法使用？</h3>
+<ul>
+<li>歌词字体、对齐方式、翻译等属于歌词高级设置，需要 Pro 一次性解锁；基础歌词显示可免费使用。</li>
+</ul>
+<h3>Pro 包含哪些内容？</h3>
+<ul>
+<li>自定义主题色、自定义背景/着色器背景、桌面歌词、状态栏歌词、歌词高级设置、均衡器高级音效、全部桌面小组件样式、DLNA 投屏、移除广告，以及后续新增的 Pro 功能。</li>
+</ul>
+<h3>Play 版和官网直装版有什么区别？</h3>
+<ul>
+<li>Play 版遵循 Google Play 存储权限规范，没有全盘访问权限，读取歌曲同目录的 <code>.lrc</code> 和封面需要通过「歌词/封面文件夹授权」选择文件夹；离线功能相同。</li>
+</ul>
+<p class="muted">还有问题？欢迎通过应用内「设置 → 关于与数据 → 反馈」或邮件 <a href="mailto:grcham@foxmail.com">grcham@foxmail.com</a> 联系我们。</p>
+</div></main>
+<footer>RPlayer · Android local music player · Package <code>com.rx.rplayer</code> · Contact <a href="mailto:grcham@foxmail.com">grcham@foxmail.com</a></footer>
+</body>
+</html>
