@@ -13,10 +13,11 @@
 <nav><a href="index.html">Home</a><a href="usage.html">使用说明</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="https://github.com/grchen2018/rplayer-screenshots">Screenshots</a></nav>
 </div></header>
 <main><div class="card">
-<p class="langs">语言 / Language：<a href="privacy.html">简体中文</a><a href="privacy-en.html">English</a></p><p>Last updated and effective: December 17, 2026</p>
+<p class="langs">语言 / Language：<a href="privacy.html">简体中文</a><a href="privacy-en.html">English</a></p>
+<p>Last updated and effective: December 20, 2026</p>
 <h1>RPlayer Privacy Policy</h1>
-<p>This Privacy Policy applies to the RPlayer Android application (package name <code>com.r.rplayer</code>, the &quot;App&quot;). It explains how we access, use, store and protect your information. RPlayer is a local music player: your music library, playlists, playback history and settings are stored only on your device by default, and we do not upload your local music, lyrics, covers or font files.</p>
-<p>If you have any questions, suggestions or rights requests, contact us at <strong>grcham@foxmail.com</strong>.</p>
+<p>This Privacy Policy applies to the RPlayer Android application (package name <code>com.rx.rplayer</code>, the &quot;App&quot;). It explains how we access, use, store and protect your information. RPlayer is a local music player: your music library, playlists, playback history and settings are stored only on your device by default, and we do not upload your local music, lyrics, covers or font files.</p>
+<p>If you have any questions, suggestions or rights requests, contact us at <strong><a href="mailto:grcham@foxmail.com">grcham@foxmail.com</a></strong>.</p>
 <h2>1. Information We Access and Use</h2>
 <h3>1.1 Local audio and files (processed on-device only)</h3>
 <ul>
@@ -39,42 +40,114 @@
 <li>Last.fm (last.fm)</li>
 </ul>
 <p>Like any ordinary network request, these requests transmit your IP address and device/network information necessary for the request. Those third parties process such information under their own privacy policies. We do not store your search keywords on our servers. Copyright in lyrics and cover art belongs to the respective rights holders. You can turn these switches off at any time; after that the App will stop making those third-party requests.</p>
-<h3>1.4 Crash logs and local logs</h3>
+<h3>1.4 Crash diagnostics and usage analytics (Firebase Crashlytics / Google Analytics for Firebase)</h3>
 <ul>
-<li>The Google Play version <strong>does not include</strong> any third-party crash reporting SDK and does not automatically upload crash logs or device identifiers.</li>
-<li>The App may keep local logs or crash stack traces in its private directory, used only if you choose to send them when providing feedback; they do not leave your device without your action.</li>
+<li>The Google Play version integrates Google Firebase for crash diagnostics (Crashlytics) and basic usage analytics (Google Analytics for Firebase). These components are <strong>initialized and start reporting only after you consent to this Privacy Policy</strong>; if you decline or withdraw consent, they are not initialized and no data is reported.</li>
+<li>After consent, to locate and fix crashes the App reports diagnostic information such as crash stack traces, app version, device model, OS version, runtime state at the time of the crash and a randomly generated installation identifier (Crashlytics installation UUID); to understand feature usage and improve the experience it also reports basic events such as app launches, screen views and feature usage, together with app instance identifiers and device/system information. This information is used only for crash fixing, stability analysis and product improvement, is not used for ad targeting, and ad ID collection in Google Analytics is disabled.</li>
+<li>The App may also keep local logs or crash stack traces in its private directory, used only if you choose to send them when providing feedback; they do not leave your device without your action.</li>
+<li>The direct-download version (not distributed via Google Play) does not use Firebase and retains the Tencent Bugly crash reporting described below.</li>
 </ul>
 <h3>1.5 Advertising (Google AdMob and UMP)</h3>
 <ul>
 <li>The App uses Google AdMob to display ads and Google User Messaging Platform (UMP) to manage advertising consent.</li>
-<li>AdMob may collect device identifiers (such as the advertising ID), IP address, coarse location, device and OS information, ad impressions and clicks and other app interactions, for ad delivery, frequency capping, fraud prevention and measurement. Such processing follows Google&#x27;s Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>) and the AdMob data processing terms.</li>
+<li>AdMob may collect device identifiers (such as the advertising ID), IP address, coarse location, device and OS information, ad impressions and clicks and other app interactions, for ad delivery, frequency capping, fraud prevention and measurement. Such processing follows Google's Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>) and the AdMob data processing terms.</li>
 <li>You can reset or delete your advertising ID in system settings, manage personalized ads in Google settings, or remove ads entirely by purchasing Pro. Pro users do not load the ads SDK.</li>
 </ul>
 <h3>1.6 In-app purchases</h3>
 <ul>
 <li>The App offers a one-time Pro purchase and voluntary tips (consumable products) through Google Play Billing.</li>
-<li>Payments are processed by Google. We <strong>do not obtain or store</strong> your card number, payment account or other payment credentials; we only receive the product ID, purchase token and purchase state to unlock Pro entitlements, verify and restore purchases. Google&#x27;s handling of payment information is governed by Google Play Terms of Service and Privacy Policy.</li>
+<li>Payments are processed by Google. We <strong>do not obtain or store</strong> your card number, payment account or other payment credentials; we only receive the product ID, purchase token and purchase state to unlock Pro entitlements, verify and restore purchases. Google's handling of payment information is governed by Google Play Terms of Service and Privacy Policy.</li>
 </ul>
 <h2>2. Permissions</h2>
 <p>The App requests permissions only when the relevant feature needs them, not all at once on first launch:</p>
 <table>
-<tr><th>Permission</th><th>Purpose</th><th>Required?</th></tr>
-<tr><td><code>READ_MEDIA_AUDIO</code> / <code>READ_EXTERNAL_STORAGE</code> (older systems)</td><td>Scan and list local audio</td><td>Needed for local playback</td></tr>
-<tr><td><code>POST_NOTIFICATIONS</code></td><td>Show playback notification (Android 13+)</td><td>Optional; denial does not block playback</td></tr>
-<tr><td><code>BLUETOOTH_CONNECT</code></td><td>Detect connected Bluetooth headsets/speakers for media control and Bluetooth lyrics</td><td>Optional</td></tr>
-<tr><td><code>RECORD_AUDIO</code></td><td>Used only by equalizer/visualizer effects</td><td>Optional</td></tr>
-<tr><td><code>SYSTEM_ALERT_WINDOW</code></td><td>Used only by floating desktop lyrics</td><td>Optional; you must enable it manually</td></tr>
-<tr><td><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td><td>Background playback and foreground playback service</td><td>Used during playback</td></tr>
-<tr><td><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> / <code>ACCESS_WIFI_STATE</code></td><td>Optional online features, ads, purchases and consent management</td><td>Used by online features</td></tr>
-<tr><td><code>MODIFY_AUDIO_SETTINGS</code></td><td>Audio effects and output settings</td><td>Used by sound effects</td></tr>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Purpose</th>
+<th>Required?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>READ_MEDIA_AUDIO</code> / <code>READ_EXTERNAL_STORAGE</code> (older systems)</td>
+<td>Scan and list local audio</td>
+<td>Needed for local playback</td>
+</tr>
+<tr>
+<td><code>POST_NOTIFICATIONS</code></td>
+<td>Show playback notification (Android 13+)</td>
+<td>Optional; denial does not block playback</td>
+</tr>
+<tr>
+<td><code>BLUETOOTH_CONNECT</code></td>
+<td>Detect connected Bluetooth headsets/speakers for media control and Bluetooth lyrics</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td><code>RECORD_AUDIO</code></td>
+<td>Used only by equalizer/visualizer effects</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td><code>SYSTEM_ALERT_WINDOW</code></td>
+<td>Used only by floating desktop lyrics</td>
+<td>Optional; you must enable it manually</td>
+</tr>
+<tr>
+<td><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td>
+<td>Background playback and foreground playback service</td>
+<td>Used during playback</td>
+</tr>
+<tr>
+<td><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> / <code>ACCESS_WIFI_STATE</code></td>
+<td>Optional online features, ads, purchases and, after consent, crash diagnostics and usage analytics</td>
+<td>Used by online features</td>
+</tr>
+<tr>
+<td><code>MODIFY_AUDIO_SETTINGS</code></td>
+<td>Audio effects and output settings</td>
+<td>Used by sound effects</td>
+</tr>
+</tbody>
 </table>
 <p>The Google Play version does not request All Files Access (<code>MANAGE_EXTERNAL_STORAGE</code>), installed-app list (<code>QUERY_ALL_PACKAGES</code>), install packages (<code>REQUEST_INSTALL_PACKAGES</code>), read logs or phone state permissions.</p>
 <h2>3. Third-Party Services</h2>
 <table>
-<tr><th>Service</th><th>Provider</th><th>Purpose</th><th>Privacy Policy</th></tr>
-<tr><td>Google Play services / Play Billing</td><td>Google LLC</td><td>In-app purchases and payments</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
-<tr><td>Google AdMob / UMP</td><td>Google LLC</td><td>Advertising and consent management</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
-<tr><td>NetEase Cloud Music, Kugou Music, QQ Music, Last.fm</td><td>Respective providers</td><td>Query lyrics/covers only after you enable online features</td><td>Each provider&#x27;s own policy</td></tr>
+<thead>
+<tr>
+<th>Service</th>
+<th>Provider</th>
+<th>Purpose</th>
+<th>Privacy Policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play services / Play Billing</td>
+<td>Google LLC</td>
+<td>In-app purchases and payments</td>
+<td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
+</tr>
+<tr>
+<td>Google AdMob / UMP</td>
+<td>Google LLC</td>
+<td>Advertising and consent management</td>
+<td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
+</tr>
+<tr>
+<td>Firebase Crashlytics / Google Analytics for Firebase</td>
+<td>Google LLC</td>
+<td>Crash diagnostics and basic usage analytics, enabled after consent</td>
+<td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td>
+</tr>
+<tr>
+<td>NetEase Cloud Music, Kugou Music, QQ Music, Last.fm</td>
+<td>Respective providers</td>
+<td>Query lyrics/covers only after you enable online features</td>
+<td>Each provider's own policy</td>
+</tr>
+</tbody>
 </table>
 <p><strong>Distribution channel note</strong>: The direct-download version (not distributed via Google Play) retains in-app self-update and Tencent Bugly crash reporting, both initialized only after you consent to this policy. The Google Play version does not include those components.</p>
 <h2>4. Sharing, Transfer and Disclosure</h2>
@@ -88,18 +161,19 @@
 <h2>5. Storage, Retention and Deletion</h2>
 <ul>
 <li>Local data stays on your device until you uninstall the App, clear app data or delete items in the App.</li>
-<li>Local logs are kept for a limited period and cleaned according to the App&#x27;s policy; you can clear cache and logs in Settings.</li>
+<li>Local logs are kept for a limited period and cleaned according to the App's policy; you can clear cache and logs in Settings.</li>
 <li>Feedback emails are retained only as long as needed to handle your request.</li>
-<li>Pro purchase records are held by Google. You may email grcham@foxmail.com at any time to request deletion of information we can process; we will handle it within the period permitted by law.</li>
+<li>Pro purchase records are held by Google. You may email <a href="mailto:grcham@foxmail.com">grcham@foxmail.com</a> at any time to request deletion of information we can process; we will handle it within the period permitted by law.</li>
 </ul>
 <h2>6. Your Rights</h2>
 <ul>
 <li>You may withdraw or manage storage, notification, microphone, overlay and Bluetooth permissions in system settings at any time.</li>
 <li>You may disable online cover/lyric download in App settings, or disable personalized ads / reset your advertising ID in system settings.</li>
+<li>After you withdraw privacy consent, the Google Play version will no longer initialize Firebase or report crash diagnostics and usage analytics.</li>
 <li>You may clear local data, uninstall the App, or contact us by email to exercise rights to access, correct or delete your personal information and withdraw consent.</li>
 <li>You may also lodge a complaint with the data protection authority in your jurisdiction.</li>
 </ul>
-<h2>7. Children&#x27;s Privacy</h2>
+<h2>7. Children's Privacy</h2>
 <p>The App is not directed to children under 13, and we do not knowingly collect personal information from children. If a parent or guardian becomes aware that a child provided information to us, please contact us for deletion.</p>
 <h2>8. Security</h2>
 <p>We use reasonable technical and organizational measures to protect your information. However, no method of internet transmission or electronic storage is 100% secure. Please safeguard your device and system accounts.</p>
@@ -108,9 +182,10 @@
 <h2>10. Changes to This Policy</h2>
 <p>We may update this policy from time to time and will post the updated version on this page and in the App; material changes will be highlighted. Continued use of the App means you accept the updated policy.</p>
 <h2>11. Contact Us</h2>
-<p>Email: grcham@foxmail.com</p>
-<p>Web page: <a href="https://grchen2018.github.io/rplayer-site/privacy.html">https://grchen2018.github.io/rplayer-site/privacy.html</a></p>
+<p>Email: <a href="mailto:grcham@foxmail.com">grcham@foxmail.com</a>
+Web page: <a href="https://grchen2018.github.io/rplayer-site/privacy.html">https://grchen2018.github.io/rplayer-site/privacy.html</a></p>
+
 </div></main>
-<footer>RPlayer · Android local music player · Package <code>com.r.rplayer</code> · Contact <a href="mailto:grcham@foxmail.com">grcham@foxmail.com</a></footer>
+<footer>RPlayer · Android local music player · Package <code>com.rx.rplayer</code> · Contact <a href="mailto:grcham@foxmail.com">grcham@foxmail.com</a></footer>
 </body>
 </html>
