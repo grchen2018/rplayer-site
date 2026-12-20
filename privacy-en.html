@@ -32,18 +32,13 @@
 <li>Uninstalling the App or clearing app data in system settings deletes this local data.</li>
 </ul>
 <h3>1.3 Optional online features (off by default)</h3>
-<p>In the Google Play version, third-party online lyric/cover download and online search are <strong>off by default</strong> and only take effect after you manually enable the corresponding switches in Settings. When enabled, the App sends keywords such as song title, artist and album to third-party public interfaces to fetch lyrics, covers or song information, including:</p>
-<ul>
-<li>NetEase Cloud Music (music.163.com)</li>
-<li>Kugou Music (lyrics.kugou.com)</li>
-<li>QQ Music (c.y.qq.com)</li>
-<li>Last.fm (last.fm)</li>
-</ul>
+<p>In the Google Play version, third-party online lyric/cover download and online search are <strong>off by default</strong> and only take effect after you manually enable the corresponding switches in Settings. When enabled, the App sends keywords such as song title, artist and album to third-party public lyric/cover/song-information interfaces to fetch the corresponding content.</p>
 <p>Like any ordinary network request, these requests transmit your IP address and device/network information necessary for the request. Those third parties process such information under their own privacy policies. We do not store your search keywords on our servers. Copyright in lyrics and cover art belongs to the respective rights holders. You can turn these switches off at any time; after that the App will stop making those third-party requests.</p>
 <h3>1.4 Crash diagnostics and usage analytics (Firebase Crashlytics / Google Analytics for Firebase)</h3>
 <ul>
 <li>The Google Play version integrates Google Firebase for crash diagnostics (Crashlytics) and basic usage analytics (Google Analytics for Firebase). These components are <strong>initialized and start reporting only after you consent to this Privacy Policy</strong>; if you decline or withdraw consent, they are not initialized and no data is reported.</li>
 <li>After consent, to locate and fix crashes the App reports diagnostic information such as crash stack traces, app version, device model, OS version, runtime state at the time of the crash and a randomly generated installation identifier (Crashlytics installation UUID); to understand feature usage and improve the experience it also reports basic events such as app launches, screen views and feature usage, together with app instance identifiers and device/system information. This information is used only for crash fixing, stability analysis and product improvement, is not used for ad targeting, and ad ID collection in Google Analytics is disabled.</li>
+<li>Feature analytics is limited to aggregated usage statistics that relate directly to product improvement, including: setting clicks and changes (on/off state, theme mode, option index, numeric values, etc.), playback behavior and play mode, local search (only the active tab and a keyword length bucket; search content is never recorded), favorites and playlist actions, sleep timer options, paywall views and button taps, library scan trigger with count/duration buckets, and user properties such as whether the user has Pro and the app language. All of this is recorded only as categories, options, counts or value ranges, and never includes song titles, lyrics, file paths, playlist names, Bluetooth device names, raw search keywords, specific color values, email addresses or other contact details.</li>
 <li>The App may also keep local logs or crash stack traces in its private directory, used only if you choose to send them when providing feedback; they do not leave your device without your action.</li>
 <li>The direct-download version (not distributed via Google Play) does not use Firebase and retains the Tencent Bugly crash reporting described below.</li>
 </ul>
@@ -142,9 +137,9 @@
 <td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td>
 </tr>
 <tr>
-<td>NetEase Cloud Music, Kugou Music, QQ Music, Last.fm</td>
+<td>Third-party online content services (lyrics/covers/online search)</td>
 <td>Respective providers</td>
-<td>Query lyrics/covers only after you enable online features</td>
+<td>Query lyrics/covers or song information only after you enable online features</td>
 <td>Each provider's own policy</td>
 </tr>
 </tbody>
